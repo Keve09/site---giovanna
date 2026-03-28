@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Giovanna ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  transition: 0.5s;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+h1 {
+  font-size: 3em;
+}
+
+p {
+  font-size: 1.4em;
+}
+
+button {
+  background: white;
+  color: #ff4b5c;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 15px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+/* ESCURECER FUNDO */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+}
+
+/* CARTA */
+.carta {
+  width: 320px;
+  background: white;
+  color: black;
+  margin: 0 auto;
+  border-radius: 10px;
+  padding: 20px;
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.carta.ativa {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* CORAÇÕES */
+.corações {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.coração {
+  position: absolute;
+  animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+  0% {transform: translateY(0); opacity: 1;}
+  100% {transform: translateY(-800px); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Giovanna 💖</h1>
+  <p>Eu te amo ❤️</p>
+
+  <p id="contador"></p>
+
+  <button onclick="abrirCarta()">Abrir carta 💌</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="carta" id="carta">
+  <h3>Feliz aniversário, meu bem 🎉💖</h3>
+  <p id="mensagem"></p>
+</div>
+
+<div class="corações" id="corações"></div>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+  <source src="medo bobo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// DATA
+const dataInicio = new Date("2026-03-16T22:17:00");
+
+function atualizarContador() {
+  const agora = new Date();
+  const diff = agora - dataInicio;
+
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("contador").innerText =
+    `Estamos juntos há ${dias} dias, ${horas} horas e ${minutos} minutos 💖`;
+}
+
+setInterval(atualizarContador, 1000);
+
+// TEXTO DIGITANDO
+const texto = `Hoje é um dia muito especial… porque é o dia em que a pessoa mais incrível que eu conheço nasceu. ❤️
+
+Giovanna, eu quero te desejar um feliz aniversário de verdade, com todo meu coração. 💕
+
+Você mudou tudo na minha vida pra melhor… sério. Desde que você apareceu, meus dias ficaram mais leves, mais felizes e com mais sentido. ✨
+
+Eu amo cada detalhe seu, seu jeito, seu sorriso, tudo em você é simplesmente perfeito pra mim. 🥹❤️
+
+Você é uma pessoa incrível, e eu sou muito sortudo de ter você comigo. 💖
+
+Eu te amo.`;
+
+let i = 0;
+
+function digitarTexto() {
+  if (i < texto.length) {
+    document.getElementById("mensagem").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(digitarTexto, 40);
+  }
+}
+
+// ABRIR CARTA (EFEITO CINEMA)
+function abrirCarta() {
+  document.getElementById("overlay").style.display = "block";
+
+  const carta = document.getElementById("carta");
+  carta.style.display = "block";
+
+  setTimeout(() => {
+    carta.classList.add("ativa");
+  }, 50);
+
+  digitarTexto();
+
+  // TOCAR MÚSICA
+  document.getElementById("musica").play();
+}
+
+// CORAÇÕES
+function criarCoração() {
+  const coração = document.createElement("div");
+  coração.classList.add("coração");
+  coração.innerHTML = "❤️";
+
+  coração.style.left = Math.random() * 100 + "vw";
+  coração.style.fontSize = Math.random() * 20 + 20 + "px";
+
+  document.getElementById("corações").appendChild(coração);
+
+  setTimeout(() => coração.remove(), 5000);
+}
+
+setInterval(criarCoração, 300);
+</script>
+
+</body>
+</html>
